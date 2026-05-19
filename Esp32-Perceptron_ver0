@@ -1,0 +1,29 @@
+int x[4][2]={{0,0},{0,1},{1,0},{1,1}};
+int y[4]={0,0,0,1};
+float bias=0.0,weights[2]={0.0,0.0},learingRate=0.1;
+int epochs=10;
+void setup() {
+  Serial.begin(9600);
+  Serial.print("Starting:");
+  int i,j,k;
+  for(int l=0;l<=epochs;l++){
+for(i=0;i<4;i++){
+  float z=(x[i][0]*weights[0])+(x[i][1]*weights[1])+bias;
+  int y_predicted=(z>=0)?1:0;
+   int error=y[i]-y_predicted;
+  if(error!=0){
+    weights[0] +=learingRate*error*x[i][0];
+    weights[1] +=learingRate*error*x[i][1];
+    bias +=learingRate*error;
+  }
+
+}
+}
+Serial.println("Training Completed");
+Serial.print("Final Weights 0:");Serial.print(weights[0]);
+Serial.print("Final Weights 1:");Serial.print(weights[1]);
+Serial.print("Final Bias:");Serial.println(bias);
+}
+void loop() {
+  
+}
